@@ -6,7 +6,7 @@ One-page story site (Svelte 5 + Vite, static).
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # static files in dist/
-npm test         # content.js, the map's geometry, sharing and the photo files (tests/)
+npm test         # vitest: content.js, the map, motion, sharing, SEO, the prerendered page, the photo files
 npm run check    # type checking (svelte-check)
 ```
 
@@ -31,7 +31,7 @@ The facts and data live in `src/content.js`; each section's own words (its title
 
 ## Pictures made by tools
 
-- **Link preview and icons:** `public/og.png` (what Facebook, WhatsApp and Messenger show for a shared link) is drawn by `npm run og` from a photo and the page's font, in headless Google Chrome; change the photo, crop or words in `tools/og.js`. `public/favicon.svg` is the tab icon; after changing it, `npm run icons` remakes `public/apple-touch-icon.png` for the iPhone home screen.
+- **Link preview and icons:** `public/og.png` (what Facebook, WhatsApp and Messenger show for a shared link) is drawn by `npm run og` from a photo and the page's font, in headless Google Chrome; change the photo, crop or words in `tools/og.js`. `npm run icons` draws the tab icon `public/favicon.svg` from the cats' head photos, and from it `public/apple-touch-icon.png` for the iPhone home screen.
 
 `kit.html` is a review page of the site's building blocks, for the dev server only. The build contains just the landing page (`dist/index.html`); `npm run build` fails if any other page ends up in `dist/`.
 
