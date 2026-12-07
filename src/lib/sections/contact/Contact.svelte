@@ -61,7 +61,7 @@
 
   <div class="wrap top">
     <div class="copy">
-      <Text variant="title" id="domov-h" class="lit-title">Hledáme rodinu v&nbsp;Praze</Text>
+      <Text variant="title" id="domov-h" class="lit-title">Hledáme rodinu</Text>
       <Text variant="lede" class="contact-lede">
         Z&nbsp;Chorvatska jsme dojeli až sem. Teď bydlíme v&nbsp;bytě, takže už umíme chodit na kočičí záchod. Hledáme lidi, ke kterým budeme patřit. Budeme u&nbsp;vás pořád a&nbsp;moc toho nepotřebujeme. Když máte gauč na spaní a&nbsp;okno, ze kterého se dá koukat ven, úplně nám to stačí. Zbytek dodají lidi, co nás zachránili. Jsme k&nbsp;darování zadarmo, ale jen oba společně do jednoho domova.
       </Text>

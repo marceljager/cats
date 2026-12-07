@@ -20,7 +20,7 @@
  */
 
 // Věk koťat: kolik jim bylo měsíců ke dni ageAsOf. Web od toho dne přičítá uplynulé měsíce sám
-// (a každý den se znovu sestaví), takže věk roste. Až budete znát přesnější věk, změňte obě hodnoty.
+// (a každý týden se znovu sestaví), takže věk roste. Až budete znát přesnější věk, změňte obě hodnoty.
 const ageAsOf = '2026-11-04';
 const ageMonths = [7, 9];
 
@@ -43,8 +43,8 @@ const age = ageOn(new Date());
 // share je text zprávy, když nás někdo pošle dál (WhatsApp, e-mail, sdílení z telefonu).
 export const site = {
   name: 'Velík a Polly hledají domov',
-  title: 'Koťata zdarma k adopci v Praze – Velík a Polly',
-  description: `Kocourek a kočička (${age}), sourozenci zachránění v Chorvatsku, hledají společný domov. Zdarma k adopci v Praze 6 a okolí, odčervení, zvyklí na psy.`,
+  title: 'Koťata zdarma k adopci, Praha – Velík a Polly',
+  description: `Kocourek a kočička (${age}), sourozenci zachránění v Chorvatsku, hledají společný domov. Zdarma k adopci, teď jsou v Praze 6. Odčervení, zvyklí na psy.`,
   story: `Dvě koťata (kluk a holka, ${age}) z chorvatského pohoří Velebit hledají domov. Jsou mazlivá, pořád u lidí a nebojí se ani psů. Odčervená, odblešená, po veterinární kontrole, kocourek je vykastrovaný. Aktuálně jsou v Praze 6 – zdarma do dobrých rukou, jen oba spolu do jednoho domova.`,
   // llms.txt: jak web shrne strojům (úvod a věta pod koťaty); ai-catalog.json: otázky, na které web odpovídá
   llms: {
@@ -57,10 +57,10 @@ export const site = {
   },
   // obrázek náhledu odkazu (public/og.png, npm run og): popisek pro čtečky a řádek pod nadpisem
   image: { alt: 'Velík a Polly, dvě koťata, která hledají domov' },
-  tagline: 'zdarma v Praze',
+  tagline: 'zdarma do dobrých rukou',
   share: {
     heading: 'Pomozte nám najít domov',
-    text: 'Velík a Polly hledají domov – koťata zdarma k darování v Praze a okolí. Nevíte o někom?',
+    text: 'Velík a Polly hledají domov – koťata zdarma k darování, teď jsou v Praze. Nevíte o někom?',
     subject: 'Víte o domově pro dvě koťata?',
   },
 };

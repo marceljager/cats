@@ -24,7 +24,7 @@ Not an adoption listing. The cats narrate their own road trip in first person, s
 
 ## Operating Context
 
-- The cats: siblings, a boy and a girl, 7–9 months old on 4 November 2026. The site counts their age on from that day (`ageOn` in `src/content.js`), and rebuilds daily so it stays current.
+- The cats: siblings, a boy and a girl, 7–9 months old on 4 November 2026. The site counts their age on from that day (`ageOn` in `src/content.js`), and rebuilds weekly so the search texts follow.
 - Names (chosen after the trip): boy **Velebit** ("Velík"), girl **Poljana** ("Polly").
 - Found in the forest of the Velebit mountains, Croatia, at the family's Airbnb apartment: cold nights, hungry, they came to the door. The host believes someone dumped them there. The family were the last guests of the season and the host doesn't live there, so nobody would have looked after them.
 - Route: Velebit (HR) → the vet in Gospić (HR) → a few days near Poljana (SI) → through Austria → Prague (CZ), about 810 km.
@@ -63,7 +63,7 @@ The page in order, top to bottom. Facts come from `src/content.js`; each section
 
 ### Hero
 
-Night forest under Velebit, the two of them looking at a lit window. Headline "Ahoj, jsme Velík a Polly.", a lede and fact chips (siblings, age, character, free adoption in Prague 6 and around). Primary button "Jak jsme se sem dostali" goes to `#cesta`; the quieter link "Poznejte nás" goes to `#kotata`. The share button sits in the corner.
+Night forest under Velebit, the two of them looking at a lit window. Headline "Ahoj, jsme Velík a Polly.", a lede and fact chips (siblings, age, character, free adoption, where they are now: Prague 6). The copy says where the cats are, never that the new family must live in Prague. Primary button "Jak jsme se sem dostali" goes to `#cesta`; the quieter link "Poznejte nás" goes to `#kotata`. The share button sits in the corner.
 
 ### Sharing
 

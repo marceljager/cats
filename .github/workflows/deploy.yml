@@ -1,4 +1,4 @@
-# every push to main, and every morning (the cats' age counts up by the build date, see ageOn in
+# every push to main, and every Monday morning (the cats' age counts up by the build date, see ageOn in
 # src/content.js): build the site and publish dist/ on GitHub Pages
 # (https://marceljager.github.io/cats/), served to visitors on the CDN's domain.
 # Settings → Pages → Source must be "GitHub Actions". The site's address and Instagram account aren't
@@ -13,7 +13,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 4 * * *'
+    - cron: '0 4 * * 1'
   workflow_dispatch:
 
 permissions:
