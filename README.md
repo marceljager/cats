@@ -32,6 +32,7 @@ The facts and data live in `src/content.js`; each section's own words (its title
 ## Pictures made by tools
 
 - **Link preview and icons:** `public/og.png` (what Facebook, WhatsApp and Messenger show for a shared link) is drawn by `npm run og` from a photo and the page's font, in headless Google Chrome; change the photo, crop or words in `tools/og.js`. `npm run icons` draws the tab icon `public/favicon.svg` from the cats' head photos, and from it `public/apple-touch-icon.png` for the iPhone home screen.
+- **Poster and Instagram story:** `npm run poster` writes `posters/plakat.pdf`, an A4 poster with a QR code and tear-off strips for noticeboards (vets, pet shops, houses), and `posters/instagram-story.png` (1080×1920, room for the link sticker). It needs `SITE_URL` and `SITE_INSTAGRAM` and stays out of git, since both carry the site's address; the QR code opens the site with `?ref=plakat`, so GoatCounter lists poster visits as their own referrer. Words and layout are in `tools/poster.js`.
 
 `kit.html` is a review page of the site's building blocks, for the dev server only. The build contains just the landing page (`dist/index.html`); `npm run build` fails if any other page ends up in `dist/`.
 

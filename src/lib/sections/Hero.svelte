@@ -132,11 +132,11 @@
       <li class="chip">sourozenci, {cats.map((c) => c.sex).join(' + ')}</li>
       <li class="chip">{[...new Set(cats.map((c) => c.age))].join(' / ')}</li>
       <li class="chip">mazliví, učenliví a&nbsp;stateční</li>
-      <li class="chip">k&nbsp;adopci v&nbsp;Praze a&nbsp;okolí</li>
+      <li class="chip">zdarma k&nbsp;adopci, teď jsme v&nbsp;Praze 6</li>
     </ul>
     <div class="actions">
       <Button href="#cesta">Jak jsme se sem dostali <Icon name="down" size={24} /></Button>
-      <span class="meet"><Button href="#kotata" variant="link">Chci je poznat <Icon name="right" size={22} /></Button></span>
+      <span class="meet"><Button href="#kotata" variant="link">Poznejte nás <Icon name="right" size={22} /></Button></span>
     </div>
   </div>
 

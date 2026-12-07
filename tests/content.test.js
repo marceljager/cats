@@ -1,7 +1,7 @@
 // content.js is edited by hand: what the rest of the site takes for granted about it
 import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { cats, catNames, contact, contactFrom, gallery, site, stops, vet } from '../src/content.js';
+import { ageOn, cats, catNames, contact, contactFrom, gallery, site, stops, vet } from '../src/content.js';
 import { KINDS } from '../src/lib/art/scenery.js';
 
 // '/photos/velik.jpg' → the original in photos/
@@ -87,4 +87,11 @@ test('contact has an address and a pre-filled message', () => {
 test('the title and description fit a search result', () => {
   expect(site.title.length).toBeLessThanOrEqual(60);
   expect(site.description.length).toBeLessThanOrEqual(160);
+});
+
+test("the cats' age counts up a month at a time from the day it was written", () => {
+  expect(ageOn(new Date('2026-11-04T09:00'))).toBe('7\u2060–\u20609\u00a0měsíců');
+  expect(ageOn(new Date('2026-12-03T23:00'))).toBe('7\u2060–\u20609\u00a0měsíců');
+  expect(ageOn(new Date('2026-12-04T09:00'))).toBe('8\u2060–\u206010\u00a0měsíců');
+  expect(ageOn(new Date('2027-11-04T09:00'))).toBe('19\u2060–\u206021\u00a0měsíců');
 });

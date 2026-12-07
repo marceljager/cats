@@ -85,7 +85,7 @@
 <section class="section cats" id="kotata" aria-labelledby="cats-h">
   <div class="wrap">
     <Text variant="title" id="cats-h" class="cats-title">Sourozenci na cestě</Text>
-    <Text variant="lede" class="cats-lede">Dva malí cestovatelé. Pořád u&nbsp;lidí, nebojí se ani psů.</Text>
+    <Text variant="lede" class="cats-lede">Jsme dva malí cestovatelé. Pořád jsme u&nbsp;lidí a&nbsp;nebojíme se ani psů.</Text>
 
     <!-- an open storybook: one sibling on each page, bound by the same spine -->
     <div class="duo book">
@@ -162,9 +162,9 @@
         {/each}
       </div>
       <div class="words">
-        <Text variant="heading" as="p" class="big">Nejradši spolu.</Text>
+        <Text variant="heading" as="p" class="big">Jen spolu.</Text>
         <Text class="together-p">Spolu jsme byli odjakživa, dávno předtím, než nás lidi našli. A&nbsp;takhle bychom to chtěli mít i&nbsp;v&nbsp;novém domově.</Text>
-        <Text class="together-p soft">Kdyby to opravdu nešlo, zvládneme to i&nbsp;každý zvlášť. Ale spolu je nám líp.</Text>
+        <Text class="together-p soft">Každý den si spolu hrajeme a&nbsp;spíme schoulení k&nbsp;sobě. Proto nás naši lidi nechtějí rozdělit.</Text>
         <ul class="tags">
           <li class="chip">2 sourozenci</li>
           <li class="chip">1 domov</li>
