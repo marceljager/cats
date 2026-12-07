@@ -78,7 +78,7 @@
       <div class="item wide">
         <span class="no">B3</span>
         <Text variant="heading">Napište našim lidem</Text>
-        <small class="src">Text.svelte variant="heading" · jména koček, nadpis na kartě, „Nejradši spolu.“, „Veterinární zpráva“</small>
+        <small class="src">Text.svelte variant="heading" · jména koček, nadpis na kartě, „Jen spolu.“, „Veterinární zpráva“</small>
       </div>
       <div class="item wide">
         <span class="no">B4</span>

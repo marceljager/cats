@@ -25,12 +25,12 @@
 export const site = {
   name: 'Velík a Polly hledají domov',
   title: 'Velík a Polly – koťata zdarma k adopci v Praze',
-  description: 'Dvě koťata (kluk a holka, 7–9 měsíců) zachráněná v Chorvatsku hledají domov v Praze a okolí. Mazlivá, zvyklá na psy, odčervená, zdarma do dobrých rukou.',
-  story: 'Dvě koťata (kluk a holka, 7–9 měsíců) z chorvatského pohoří Velebit hledají domov. Jsou mazlivá, pořád u lidí a nebojí se ani psů. Odčervená, odblešená, po veterinární kontrole, kocourek je vykastrovaný. Aktuálně jsou v Praze 6 – zdarma do dobrých rukou (ideálně oba spolu).',
+  description: 'Dvě koťata (kluk a holka, 7–9 měsíců) zachráněná v Chorvatsku hledají společný domov v Praze a okolí. Zvyklá na psy, odčervená, zdarma do dobrých rukou.',
+  story: 'Dvě koťata (kluk a holka, 7–9 měsíců) z chorvatského pohoří Velebit hledají domov. Jsou mazlivá, pořád u lidí a nebojí se ani psů. Odčervená, odblešená, po veterinární kontrole, kocourek je vykastrovaný. Aktuálně jsou v Praze 6 – zdarma do dobrých rukou, jen oba spolu do jednoho domova.',
   // llms.txt: jak web shrne strojům (úvod a věta pod koťaty); ai-catalog.json: otázky, na které web odpovídá
   llms: {
     intro: 'Jednostránkový web, kde dvě zachráněná koťata (sourozenci, kluk a holka) hledají nový domov v Česku. Vyprávějí sama za sebe.',
-    together: 'Ideálně spolu, odděleně je to ale taky možné.',
+    together: 'Jen spolu: jsou nerozluční, pořád si spolu hrají, a proto je nerozdělujeme.',
   },
   queries: {
     page: ['Která koťata v Praze hledají domov?', 'Jak adoptovat Velíka a Polly?'],
@@ -63,7 +63,7 @@ export function contactFrom(env) {
     placeholder: !host || !instagram,
     mail: {
       subject: 'Domov pro Velíka a Polly',
-      body: 'Ahoj Velíku a Polly,\n\nrádi bychom vám dali domov (oběma / jednomu z vás).\n\nKde bydlíme:\nKdo u nás žije (lidi i zvířata):\nNěco o nás:\n\n',
+      body: 'Ahoj Velíku a Polly,\n\nrádi bychom vám oběma dali domov.\n\nKde bydlíme:\nKdo u nás žije (lidi i zvířata):\nNěco o nás:\n\n',
     },
   };
 }

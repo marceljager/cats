@@ -152,7 +152,7 @@
       </svg>
       <div class="end-text">
         <Text variant="heading" as="p" class="family-end">Proto hledáme nový domov. Místo, kde zůstaneme napořád.</Text>
-        <Text class="family-note">Nejradši spolu, ale jde to i&nbsp;zvlášť.</Text>
+        <Text class="family-note">Jen spolu. Jeden bez druhého nikam nejdeme.</Text>
       </div>
       <p class="next">
         <Button href="#domov" data-writebar-yields bounce={{ rest: { rotate: -1.5 }, over: { rotate: -3, x: 0, y: -2, scale: 1.03 } }}>Napište našim lidem <Icon name="right" size={24} /></Button>

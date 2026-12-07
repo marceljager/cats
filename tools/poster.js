@@ -23,7 +23,7 @@ const root = new URL('../', import.meta.url);
 const facts = [
   `Sourozenci, kluk a&nbsp;holka, ${cats[0].age}`,
   'Po veterině: odčervení, odblešení, Velík vykastrovaný',
-  'Ideálně oba spolu, jde to ale i&nbsp;zvlášť',
+  'Jen oba spolu, jsou nerozluční',
 ];
 // the "a" stays with the name after it, as on the page
 const headline = site.name.replace(' a ', ' a&nbsp;');
