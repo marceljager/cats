@@ -38,12 +38,13 @@ export function ageOn(today) {
 const age = ageOn(new Date());
 
 // Jak web vidí vyhledávače a náhledy sdílených odkazů. title a description mají délku pro výsledek
-// vyhledávání (asi 60 a 155 znaků); story je delší verze pro strojová shrnutí (JSON-LD, llms.txt);
+// vyhledávání (asi 60 a 155 znaků) a začínají tím, co lidi hledají („koťata zdarma Praha“, „kocourek
+// a kočička k adopci“); story je delší verze pro strojová shrnutí (JSON-LD, llms.txt);
 // share je text zprávy, když nás někdo pošle dál (WhatsApp, e-mail, sdílení z telefonu).
 export const site = {
   name: 'Velík a Polly hledají domov',
-  title: 'Velík a Polly – koťata zdarma k adopci v Praze',
-  description: `Dvě koťata (kluk a holka, ${age}) zachráněná v Chorvatsku hledají společný domov v Praze a okolí. Zvyklá na psy, odčervená, zdarma do dobrých rukou.`,
+  title: 'Koťata zdarma k adopci v Praze – Velík a Polly',
+  description: `Kocourek a kočička (${age}), sourozenci zachránění v Chorvatsku, hledají společný domov. Zdarma k adopci v Praze 6 a okolí, odčervení, zvyklí na psy.`,
   story: `Dvě koťata (kluk a holka, ${age}) z chorvatského pohoří Velebit hledají domov. Jsou mazlivá, pořád u lidí a nebojí se ani psů. Odčervená, odblešená, po veterinární kontrole, kocourek je vykastrovaný. Aktuálně jsou v Praze 6 – zdarma do dobrých rukou, jen oba spolu do jednoho domova.`,
   // llms.txt: jak web shrne strojům (úvod a věta pod koťaty); ai-catalog.json: otázky, na které web odpovídá
   llms: {

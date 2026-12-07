@@ -63,7 +63,7 @@ The page in order, top to bottom. Facts come from `src/content.js`; each section
 
 ### Hero
 
-Night forest under Velebit, the two of them looking at a lit window. Headline "Ahoj, jsme Velík a Polly.", a lede and fact chips (siblings, age, character, adoption in and around Prague). Primary button "Jak jsme se sem dostali" goes to `#cesta`; the quieter link "Poznejte nás" goes to `#kotata`. The share button sits in the corner.
+Night forest under Velebit, the two of them looking at a lit window. Headline "Ahoj, jsme Velík a Polly.", a lede and fact chips (siblings, age, character, free adoption in Prague 6 and around). Primary button "Jak jsme se sem dostali" goes to `#cesta`; the quieter link "Poznejte nás" goes to `#kotata`. The share button sits in the corner.
 
 ### Sharing
 
