@@ -113,6 +113,7 @@ export function headTags(env = {}) {
     meta('og:title', title),
     meta('og:description', description),
     { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
+    { tag: 'meta', attrs: { name: 'seznam-wmt', content: site.seznamWmt }, injectTo: 'head' },
     ...(siteUrl
       ? [
           { tag: 'link', attrs: { rel: 'canonical', href: abs('/') }, injectTo: 'head' },

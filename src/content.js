@@ -58,6 +58,8 @@ export const site = {
   // obrázek náhledu odkazu (public/og.png, npm run og): popisek pro čtečky a řádek pod nadpisem
   image: { alt: 'Velík a Polly, dvě koťata, která hledají domov' },
   tagline: 'zdarma do dobrých rukou',
+  // ověření webu v Seznam Webmasteru (search.seznam.cz/webmaster): obsah meta značky seznam-wmt
+  seznamWmt: 'nAViUHRrEonsntQddUlBlWyRYkdYS18o',
   share: {
     heading: 'Pomozte nám najít domov',
     text: 'Velík a Polly hledají domov – koťata zdarma k darování, teď jsou v Praze. Nevíte o někom?',
