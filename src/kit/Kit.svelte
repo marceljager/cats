@@ -114,7 +114,7 @@
     <div class="grid">
       <div class="item dark">
         <span class="no">C1</span>
-        <Button href="#c">Chci je poznat <Icon name="right" size={24} /></Button>
+        <Button href="#c">Poznejte nás <Icon name="right" size={24} /></Button>
         <small class="src">Button.svelte · úvod</small>
       </div>
       <div class="item dark">

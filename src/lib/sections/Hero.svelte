@@ -136,7 +136,7 @@
     </ul>
     <div class="actions">
       <Button href="#cesta">Jak jsme se sem dostali <Icon name="down" size={24} /></Button>
-      <span class="meet"><Button href="#kotata" variant="link">Chci je poznat <Icon name="right" size={22} /></Button></span>
+      <span class="meet"><Button href="#kotata" variant="link">Poznejte nás <Icon name="right" size={22} /></Button></span>
     </div>
   </div>
 

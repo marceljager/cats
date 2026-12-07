@@ -207,8 +207,8 @@ export const stops = [
 /** @type {GalleryPhoto[]} */
 export const gallery = [
   { photo: '/photos/kotata-na-terase.jpg', orientation: 'portrait', caption: 'Na terase pod Velebitem', hint: 'koťata u apartmánu' },
-  { photo: '/photos/velik-za-oknem.jpg', orientation: 'portrait', caption: 'Tady jsme Velíka našli', hint: 'Velík' },
-  { photo: '/photos/polly-za-oknem.jpg', orientation: 'portrait', caption: 'Tady jsme Polly našli', hint: 'Polly' },
+  { photo: '/photos/velik-za-oknem.jpg', orientation: 'portrait', caption: 'Velík: Tady mě našli', hint: 'Velík' },
+  { photo: '/photos/polly-za-oknem.jpg', orientation: 'portrait', caption: 'Polly: A tady mě', hint: 'Polly' },
   { photo: '/photos/prvni-cesta-autem.jpg', orientation: 'portrait', caption: 'První cesta autem', hint: 'koťata v autě' },
   { photo: '/photos/spolu-na-polstari.jpg', orientation: 'portrait', caption: 'Spolu na polštáři', hint: 'koťata spí' },
   { photo: '/photos/vecer-spolu.jpg', orientation: 'portrait', caption: 'Večer spolu', hint: 'oba spolu' },

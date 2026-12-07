@@ -110,7 +110,7 @@
             <Text as="span">Jestli máte místo a&nbsp;čas pro dva hravé sourozence.</Text>
           </li>
         </ul>
-        <Text class="after">Pošleme vám další fotky a&nbsp;domluvíme se, jak se poznáme.</Text>
+        <Text class="after">Naši lidi vám pošlou další fotky a&nbsp;domluví se s&nbsp;vámi, jak se poznáme.</Text>
         </div>
 
         <div class="pc-addr">

@@ -21,12 +21,12 @@ const root = new URL('../', import.meta.url);
 
 // the facts both pictures list: only what PRODUCT.md § Evidence on Hand backs
 const facts = [
-  `Sourozenci, kluk a&nbsp;holka, ${cats[0].age}`,
-  'Po veterině: odčervení, odblešení, Velík vykastrovaný',
-  'Jen oba spolu, jsou nerozluční',
+  `Jsme sourozenci, kluk a&nbsp;holka, ${cats[0].age}`,
+  'Jsme po veterině: odčervení, odblešení, Velík je vykastrovaný',
+  'Chceme jen spolu, jsme nerozluční',
 ];
-// the "a" stays with the name after it, as on the page
-const headline = site.name.replace(' a ', ' a&nbsp;');
+// the cats say it themselves, as in the page's hero; the "a" stays with the name after it
+const headline = 'Ahoj, jsme Velík a&nbsp;Polly. Hledáme domov.';
 
 // the parts both pictures share: the page's font, a polaroid of the two of them taped on, the red pill
 const base = (photo) => `<meta charset="utf-8">
@@ -55,7 +55,7 @@ export function posterPage({ host, email, instagram, qr, photo }) {
   body { width: 210mm; height: 297mm; display: flex; flex-direction: column; background: #fbfaf5; }
   main { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 36px 48px 0; text-align: center; }
   .pill { font-size: 34px; padding: 10px 26px 12px; rotate: -2deg; }
-  h1 { font-size: 66px; }
+  h1 { font-size: 56px; }
   .print { width: 260px; padding: 14px 14px 38px; rotate: 3deg; margin-top: 8px; }
   ul { gap: 8px; font-size: 25px; text-align: left; }
   .reach { display: flex; align-items: center; gap: 26px; margin-top: auto; margin-bottom: 26px; padding: 16px 26px 16px 16px; border: 4px solid #161311; border-radius: 18px; text-align: left; }
@@ -77,7 +77,7 @@ export function posterPage({ host, email, instagram, qr, photo }) {
   <div class="reach">
     <div class="qr">${qr}</div>
     <div>
-      <b>Celý příběh, fotky a&nbsp;kontakt:</b>
+      <b>Celý náš příběh, fotky a&nbsp;kontakt:</b>
       <span class="host">${host}</span>
       <small>Instagram @${instagram} · ${email}</small>
     </div>
@@ -92,7 +92,7 @@ export function storyPage({ host, photo }) {
 <style>
   body { width: 1080px; height: 1920px; display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 150px 80px 0; background: #10233a; color: #fbfaf5; text-align: center; }
   .pill { font-size: 48px; padding: 12px 32px 14px; rotate: -2deg; }
-  h1 { font-size: 118px; text-shadow: 0 6px 0 rgba(5, 9, 15, .6); }
+  h1 { font-size: 104px; text-shadow: 0 6px 0 rgba(5, 9, 15, .6); }
   .print { width: 700px; padding: 26px 26px 80px; rotate: 3deg; box-shadow: inset -6px -7px 0 #ebe3cc, 0 26px 30px -14px rgba(0, 0, 0, .65); }
   .tape { height: 50px; top: -26px; }
   ul { gap: 14px; font-size: 42px; text-align: left; }

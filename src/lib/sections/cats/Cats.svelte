@@ -85,7 +85,7 @@
 <section class="section cats" id="kotata" aria-labelledby="cats-h">
   <div class="wrap">
     <Text variant="title" id="cats-h" class="cats-title">Sourozenci na cestě</Text>
-    <Text variant="lede" class="cats-lede">Dva malí cestovatelé. Pořád u&nbsp;lidí, nebojí se ani psů.</Text>
+    <Text variant="lede" class="cats-lede">Jsme dva malí cestovatelé. Pořád jsme u&nbsp;lidí a&nbsp;nebojíme se ani psů.</Text>
 
     <!-- an open storybook: one sibling on each page, bound by the same spine -->
     <div class="duo book">
