@@ -100,6 +100,10 @@ On phones and touch screens a "Napište našim lidem" button waits at the bottom
 
 One photo at a time, opened from any real photo. Arrow keys and swipes step through the set and wrap around; Escape, the close button or a click outside closes it, and focus returns to the photo it came from.
 
+### Poster and Instagram story
+
+Off the site: `npm run poster` makes an A4 poster for noticeboards ("Koťata zdarma do dobrých rukou", the photo of the two of them, three facts, a QR code to the site and tear-off strips with the address) and a 1080×1920 Instagram story with room for the link sticker. Visits from the poster's QR code arrive with `?ref=plakat`.
+
 ### Search, previews and counting
 
 The page is prerendered, so crawlers and link previews read the whole story without JavaScript. Title, description, Open Graph, JSON-LD, `llms.txt` and `robots.txt` come from `site`; with `SITE_URL` also the canonical link, `og:image`, `sitemap.xml` and `ai-catalog.json`. GoatCounter counts visits without cookies, plus clicks on e-mail, Instagram, each share option and opened photos.

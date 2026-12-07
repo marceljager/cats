@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { afterEach, expect, test, vi } from 'vitest';
 import { cropPhoto, font, ogPage } from '../tools/og.js';
 import { touchIcon } from '../tools/icons.js';
+import { posterData, posterPage, storyPage } from '../tools/poster.js';
 
 test('the iPhone icon is a 180 px square, filled to its corners', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'icons-'));
@@ -26,6 +27,18 @@ test("the link preview page shows the site's name and the photo, in the page's o
   expect(html).toContain('<h1>Velík a&nbsp;Polly hledají domov</h1>');
   expect(html).toContain(`data:image/jpeg;base64,${photo.toString('base64')}`);
   for (const f of ['nunito-latin-wght-normal.woff2', 'nunito-latin-ext-wght-normal.woff2']) expect(existsSync(font(f)), f).toBe(true);
+});
+
+test('the poster and the story point at the real site, the QR code tagged so GoatCounter shows its visits', async () => {
+  await expect(posterData({})).rejects.toThrow(/SITE_URL and SITE_INSTAGRAM/);
+  const data = await posterData({ SITE_URL: 'https://www.example.cz', SITE_INSTAGRAM: '@kocky' });
+  expect(data).toMatchObject({ url: 'https://www.example.cz/?ref=plakat', host: 'www.example.cz', email: 'domov@example.cz', instagram: 'kocky' });
+  expect(data.qr).toMatch(/^<svg/);
+  const poster = posterPage(data);
+  expect(poster).toContain(data.qr);
+  expect(poster).toContain('Instagram @kocky · domov@example.cz');
+  expect(poster.match(/<b>Koťata zdarma<\/b> www\.example\.cz/g)).toHaveLength(8);
+  expect(storyPage(data)).toContain('Celý náš příběh: www.example.cz');
 });
 
 afterEach(() => {

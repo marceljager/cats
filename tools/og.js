@@ -12,7 +12,7 @@ import { site } from '../src/content.js';
 
 const root = new URL('../', import.meta.url);
 // CHROME points at another Chrome than the one in /Applications
-const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PHOTO = 'photos/kotata-na-dece.jpg';
 // a square of the (portrait) photo centred between the two faces, so neither cat gets more of it
 const CROP = { left: 250, top: 760, width: 800, height: 800 };
@@ -72,19 +72,19 @@ export function ogPage(photo) {
 </figure>`;
 }
 
-// photographs the page with headless Chrome and writes it to `out` as a 1200×630 PNG
-export async function shoot(html, out) {
+// photographs the page with headless Chrome and writes it to `out` as a width×height PNG
+export async function shoot(html, out, width = 1200, height = 630) {
   const page = join(tmpdir(), `og-${process.pid}.html`);
   const shot = join(tmpdir(), `og-${process.pid}.png`);
   await writeFile(page, html);
   try {
     try {
-      execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', '--virtual-time-budget=3000', `--screenshot=${shot}`, `file://${page}`], { stdio: ['ignore', 'ignore', 'pipe'] });
+      execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${width},${height}`, '--virtual-time-budget=3000', `--screenshot=${shot}`, `file://${page}`], { stdio: ['ignore', 'ignore', 'pipe'] });
     } catch (err) {
       throw new Error(`og: Chrome couldn't take the screenshot (${CHROME})\n${String(err.stderr || '').trim() || err.message}`, { cause: err });
     }
     // Chrome adds no bottom bar in headless, but trim to the exact size anyway, then squeeze the PNG
-    await sharp(await readFile(shot)).extract({ left: 0, top: 0, width: 1200, height: 630 }).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(out);
+    await sharp(await readFile(shot)).extract({ left: 0, top: 0, width, height }).png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(out);
   } finally {
     await rm(page, { force: true });
     await rm(shot, { force: true });

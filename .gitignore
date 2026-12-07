@@ -14,3 +14,6 @@ screenshots/
 
 # desloppify local state
 .desloppify/
+
+# printed posters and story images (npm run poster), they carry the site's address
+posters/

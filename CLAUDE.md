@@ -25,6 +25,7 @@ npm test         # vitest run (tests/*.test.js); encodes photos first via tests/
 npm run check    # svelte-check --threshold error (types from // @ts-check and JSDoc)
 npm run photos   # encode photos/ → public/photos/ + src/photos.json, alone
 npm run og       # redraw public/og.png in headless Google Chrome (CHROME= overrides the path)
+npm run poster   # posters/plakat.pdf (A4, QR code) + posters/instagram-story.png; needs SITE_URL, SITE_INSTAGRAM; git-ignored
 npm run icons    # redraw public/favicon.svg from the cats' heads, then public/apple-touch-icon.png
 ```
 
@@ -52,7 +53,7 @@ src/
     └── services/        lightbox opener, photo srcset lookup, sharing, GoatCounter tracking
 scripts/                 build steps: encode-photos.js, prerender.js
 vite/                    Vite plugins: seo.js (head tags, llms.txt, robots, sitemap…), dev-photos.js
-tools/                   hand-run generators: og.js, icons.js
+tools/                   hand-run generators: og.js, icons.js, poster.js
 photos/                  original photos (input); public/photos/ and src/photos.json are generated
 tests/                   vitest, one file per module group
 ```
