@@ -30,7 +30,7 @@ npm run icons    # redraw public/favicon.svg from the cats' heads, then public/a
 
 - **A change isn't done until `npm run check`, `npm test` and `npm run build` pass.** CI runs the same three and publishes nothing if one fails. There is no linter or formatter: match the surrounding code.
 - `/kit.html` on the dev server is a numbered review sheet of every building block (`src/kit/`). It is dev-only: `scripts/prerender.js` fails the build if any page other than `index.html` lands in `dist/`.
-- The contact needs `SITE_URL` and `SITE_INSTAGRAM` (a git-ignored `.env` locally, GitHub Actions variables in CI). Without both the contact is a placeholder and the page is `noindex`.
+- `SITE_URL` and `SITE_INSTAGRAM` come from a git-ignored `.env` locally (README § Publishing); without them the contact is a placeholder.
 
 ## Map
 

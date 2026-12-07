@@ -167,7 +167,7 @@ All text goes through `src/lib/ui/Text.svelte`:
 - **Hero**: a full-screen night scene drawn for 1440 wide, cropped from the middle on phones; layers move with a CSS scroll-driven parallax.
 - **Journey**: on phones the story cards stack in one column over the map, the route winding through them. From 760px cards alternate left and right and the map gets the gutter beside them (38% of the width, 44% from 1024px). A stop card puts its photo beside the story only when the card is 580px wide (container query).
 - **Gallery**: photos pegged on sagging clotheslines, two per line on phones, three on tablets, four on desktop.
-- **WriteBar**: on phones and coarse pointers, a "Napište našim lidem" button waits at the bottom edge, 18px above it; it steps aside while the hero, the family section's ask or the contact section is on screen.
+- **WriteBar**: on phones and coarse pointers, a red button fixed 18px above the bottom edge (plus the safe area), the two cats peeking over its top edge; from 560px it is a button, not a full-width band.
 
 ## Elevation & Depth
 

@@ -24,10 +24,10 @@ Not an adoption listing. The cats narrate their own road trip in first person, s
 
 ## Operating Context
 
-- The cats: siblings, a boy and a girl, about 7–9 months old (autumn 2026).
+- The cats: siblings, a boy and a girl, 7–9 months old.
 - Names (chosen after the trip): boy **Velebit** ("Velík"), girl **Poljana** ("Polly").
 - Found in the forest of the Velebit mountains, Croatia, at the family's Airbnb apartment: cold nights, hungry, they came to the door. The host believes someone dumped them there. The family were the last guests of the season and the host doesn't live there, so nobody would have looked after them.
-- Route: Velebit (HR) → stop around Poljana (SI) → Prague (CZ). More stops (e.g. a vet visit) must be easy to add.
+- Route: Velebit (HR) → the vet in Gospić (HR) → a few days near Poljana (SI) → through Austria → Prague (CZ), about 810 km.
 - The rescuing family in Prague has two dogs and a cat allergy, so the kittens can't stay.
 - Adoption: ideally together; separately is possible.
 
@@ -36,19 +36,18 @@ Not an adoption listing. The cats narrate their own road trip in first person, s
 - Language: Czech only.
 - Mobile-first; must work great on phones.
 - Journey stops live in data so a new stop is one entry.
-- Contact: email + Instagram (placeholders until the user supplies real ones).
+- Contact: e-mail and Instagram DM only; no form, no backend.
 
 ## Brand Commitments
 
 - Narrated by the two cats, first person, warm and a bit cheeky.
-- Travel-blog / road-trip framing with a car that follows a path as you scroll (the car is a placeholder card for now).
+- Road-trip framing: a cartoon van carrying the two of them drives the route as you scroll.
 
 ## Evidence on Hand
 
-- Health (confirmed by user, updated 2026-11-03): vet-checked, dewormed, deflead, ears cleaned. Not vaccinated yet; don't claim any vaccination. Velík (the boy) is neutered (confirmed 2026-11-03). Polly isn't neutered: don't mention her neutering on the site, and don't mention that they aren't vaccinated (user's call, 2026-11-03).
-- Money (confirmed by user, 2026-10-30): every vet visit so far is paid by the family, and they want nothing for the cats (no adoption fee or contribution), only a good home.
-- No real photos yet: every image is a labelled placeholder the user will replace.
-- Contact handles are placeholders. Do not invent chipping, neutering, character traits as facts, or dates.
+- Health (confirmed by the user): vet-checked, dewormed, deflead, ears cleaned. Not vaccinated yet: don't claim any vaccination, and don't mention that they aren't vaccinated. Velík (the boy) is neutered. Polly isn't: don't mention her neutering.
+- Money (confirmed by the user): every vet visit is paid by the family, and they want nothing for the cats (no adoption fee or contribution), only a good home.
+- The photos are real, supplied by the user. Do not invent chipping, vaccination, character traits as facts, or dates.
 
 ## Product Principles
 
@@ -56,3 +55,51 @@ Not an adoption listing. The cats narrate their own road trip in first person, s
 2. Every section moves the visitor closer to "I could take them".
 3. Honest about why they need a home and what is known about them.
 4. Adding a stop or a photo is a data edit, not a design change.
+
+## Features
+
+The page in order, top to bottom. Facts come from `src/content.js`; each section's copy lives in its component.
+
+### Hero
+
+Night forest under Velebit, the two of them looking at a lit window. Headline "Ahoj, jsme Velík a Polly.", a lede and fact chips (siblings, age, character, adoption in and around Prague). Primary button "Jak jsme se sem dostali" goes to `#cesta`; the quieter link "Chci je poznat" goes to `#kotata`. The share button sits in the corner.
+
+### Sharing
+
+The hero's "Sdílet" opens the phone's share sheet where there is one; elsewhere it drops a note with WhatsApp, Facebook, e-mail and copy link. The flyer in the contact section (`#sdilet`) offers the same as tear-off strips, plus the share sheet where available. Copying the link confirms it with a small tag. Share text is `site.share`.
+
+### Journey (`#cesta`)
+
+One card per entry in `stops`, in order, beside a cartoon map. The lede gives the total kilometres. As the page scrolls the van drives the route; each stop's card pops open and its pin turns red when the van arrives. Distance signs, detours (`detour`), country borders (`country`, `via`) and scenery (`doodle`) come from the stop data. Adding a stop is one object in `stops`.
+
+### Why they need a home
+
+"Tady zůstat nemůžeme": the two cats talk it over in speech bubbles beside a drawing of a crowded sofa; the reasons (two dogs, an allergy) are in bold. It ends with "Napište našim lidem" (to `#domov`) and "Nejdřív nás poznejte" (to `#kotata`).
+
+### The cats (`#kotata`)
+
+An open storybook, one cat a page: photo (tap opens it big), name, luggage tags (sex, age, who they're named after, neutering only where done) and the cat's own lines (`cats[].says`). A photo-booth strip shows the two together, then "Nejradši spolu": ideally adopted together, separately possible.
+
+### Gallery
+
+Photos from `gallery` pegged on clotheslines, each with a caption. Tapping one opens the lightbox on it.
+
+### Vet report
+
+A clipboard report from `vet`: each visit with its place, what was done and a quote, five hearts, and the bill stamped paid (`vet.paid`).
+
+### Contact (`#domov`)
+
+A living room lit by its fire. The back of a postcard asks for a few lines (where you live, who lives with you, one cat or both). "Pošlete e-mail" opens a pre-filled message to `domov@` the site's domain; "Ozvěte se na Instagramu" opens the account. The family wants nothing for the cats. The address and account come from the build variables `SITE_URL` and `SITE_INSTAGRAM`; without both the contact is a placeholder and the page is not indexed.
+
+### Write-to-us button
+
+On phones and touch screens a "Napište našim lidem" button waits at the bottom edge, linking to `#domov`. It steps aside while the hero, the family section's button or the contact section is on screen.
+
+### Lightbox
+
+One photo at a time, opened from any real photo. Arrow keys and swipes step through the set and wrap around; Escape, the close button or a click outside closes it, and focus returns to the photo it came from.
+
+### Search, previews and counting
+
+The page is prerendered, so crawlers and link previews read the whole story without JavaScript. Title, description, Open Graph, JSON-LD, `llms.txt` and `robots.txt` come from `site`; with `SITE_URL` also the canonical link, `og:image`, `sitemap.xml` and `ai-catalog.json`. GoatCounter counts visits without cookies, plus clicks on e-mail, Instagram, each share option and opened photos.
