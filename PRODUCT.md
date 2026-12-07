@@ -24,7 +24,7 @@ Not an adoption listing. The cats narrate their own road trip in first person, s
 
 ## Operating Context
 
-- The cats: siblings, a boy and a girl, 7–9 months old.
+- The cats: siblings, a boy and a girl, 7–9 months old on 4 November 2026. The site counts their age on from that day (`ageOn` in `src/content.js`), and rebuilds daily so it stays current.
 - Names (chosen after the trip): boy **Velebit** ("Velík"), girl **Poljana** ("Polly").
 - Found in the forest of the Velebit mountains, Croatia, at the family's Airbnb apartment: cold nights, hungry, they came to the door. The host believes someone dumped them there. The family were the last guests of the season and the host doesn't live there, so nobody would have looked after them.
 - Route: Velebit (HR) → the vet in Gospić (HR) → a few days near Poljana (SI) → through Austria → Prague (CZ), about 810 km.

@@ -19,14 +19,32 @@
  * @typedef {{ place: string, title: string, done: string[], who: string, quote?: { text: string, lang: string } }} VetVisit
  */
 
+// Věk koťat: kolik jim bylo měsíců ke dni ageAsOf. Web od toho dne přičítá uplynulé měsíce sám
+// (a každý den se znovu sestaví), takže věk roste. Až budete znát přesnější věk, změňte obě hodnoty.
+const ageAsOf = '2026-11-04';
+const ageMonths = [7, 9];
+
+/**
+ * The age on a given day: the whole months since ageAsOf, added to both ends of the range ('8–10 měsíců').
+ * They're always five months or older, so the plural is always "měsíců".
+ * @param {Date} today
+ */
+export function ageOn(today) {
+  const asOf = new Date(`${ageAsOf}T12:00`);
+  const months = (today.getFullYear() - asOf.getFullYear()) * 12 + today.getMonth() - asOf.getMonth() - (today.getDate() < asOf.getDate() ? 1 : 0);
+  // word joiners keep the range on one line
+  return `${ageMonths[0] + months}\u2060–\u2060${ageMonths[1] + months}\u00a0měsíců`;
+}
+const age = ageOn(new Date());
+
 // Jak web vidí vyhledávače a náhledy sdílených odkazů. title a description mají délku pro výsledek
 // vyhledávání (asi 60 a 155 znaků); story je delší verze pro strojová shrnutí (JSON-LD, llms.txt);
 // share je text zprávy, když nás někdo pošle dál (WhatsApp, e-mail, sdílení z telefonu).
 export const site = {
   name: 'Velík a Polly hledají domov',
   title: 'Velík a Polly – koťata zdarma k adopci v Praze',
-  description: 'Dvě koťata (kluk a holka, 7–9 měsíců) zachráněná v Chorvatsku hledají společný domov v Praze a okolí. Zvyklá na psy, odčervená, zdarma do dobrých rukou.',
-  story: 'Dvě koťata (kluk a holka, 7–9 měsíců) z chorvatského pohoří Velebit hledají domov. Jsou mazlivá, pořád u lidí a nebojí se ani psů. Odčervená, odblešená, po veterinární kontrole, kocourek je vykastrovaný. Aktuálně jsou v Praze 6 – zdarma do dobrých rukou, jen oba spolu do jednoho domova.',
+  description: `Dvě koťata (kluk a holka, ${age}) zachráněná v Chorvatsku hledají společný domov v Praze a okolí. Zvyklá na psy, odčervená, zdarma do dobrých rukou.`,
+  story: `Dvě koťata (kluk a holka, ${age}) z chorvatského pohoří Velebit hledají domov. Jsou mazlivá, pořád u lidí a nebojí se ani psů. Odčervená, odblešená, po veterinární kontrole, kocourek je vykastrovaný. Aktuálně jsou v Praze 6 – zdarma do dobrých rukou, jen oba spolu do jednoho domova.`,
   // llms.txt: jak web shrne strojům (úvod a věta pod koťaty); ai-catalog.json: otázky, na které web odpovídá
   llms: {
     intro: 'Jednostránkový web, kde dvě zachráněná koťata (sourozenci, kluk a holka) hledají nový domov v Česku. Vyprávějí sama za sebe.',
@@ -79,7 +97,7 @@ export const cats = [
     id: 'velik',
     name: 'Velík',
     sex: 'kluk',
-    age: '7–9 měsíců',
+    age,
     // na visačce „Jméno po“: krátký text a ikonka (mountains | pin)
     namedAfter: 'Velebit',
     namedIcon: 'mountains',
@@ -95,13 +113,13 @@ export const cats = [
     //   ratio = šířka / výška celé fotky
     head: '/photos/velik-hlava-3.webp',
     headFrame: { x: 0.5, y: 0.67, w: 0.88, ratio: 582 / 633 },
-    says: 'Jsem Velík, celým jménem Velebit, podle hor, kde nás lidi našli. Jsem kocourek, je mi 7–9 měsíců, jsem ten silnější a průbojnější brácha. Polly je moje menší ségra. Nejradši jsem u lidí – na klíně, u nohou, prostě všude, kde jsou. Jsem moc hravý, hrajeme si často se ségrou, ale nejradši mám, když si se mnou hrajou lidi. Jo, a psů se nebojím.',
+    says: `Jsem Velík, celým jménem Velebit, podle hor, kde nás lidi našli. Jsem kocourek, je mi ${age}, jsem ten silnější a průbojnější brácha. Polly je moje menší ségra. Nejradši jsem u lidí – na klíně, u nohou, prostě všude, kde jsou. Jsem moc hravý, hrajeme si často se ségrou, ale nejradši mám, když si se mnou hrajou lidi. Jo, a psů se nebojím.`,
   },
   {
     id: 'polly',
     name: 'Polly',
     sex: 'holka',
-    age: '7–9 měsíců',
+    age,
     namedAfter: 'Poljana',
     namedIcon: 'pin',
     photo: '/photos/polly.jpg',
@@ -110,7 +128,7 @@ export const cats = [
     headFrame: { x: 0.53, y: 0.58, w: 0.76, ratio: 645 / 669 },
     // barva srsti nakreslené hlavy, dokud není fotka (jinak bílá)
     fur: '#f3ead6',
-    says: 'Já jsem Polly, podle místa Poljana ve Slovinsku, kde jsme si na cestě poprvé protáhli tlapky. Jsem kočka a je mi taky 7–9 měsíců. Velík je můj bratr. Ale nenechte se zmást, já jsem ta chytřejší. Kam jdou lidi, tam jdu já, ale radši svět pozoruji z bezpečné vzdálenosti nebo z okna. Lidi se mnou začali trénovat i různé triky a to mě moc baví. Jsem sice malá, ale statečná – ani psi si na mě nedovolí.',
+    says: `Já jsem Polly, podle místa Poljana ve Slovinsku, kde jsme si na cestě poprvé protáhli tlapky. Jsem kočka a je mi taky ${age}. Velík je můj bratr. Ale nenechte se zmást, já jsem ta chytřejší. Kam jdou lidi, tam jdu já, ale radši svět pozoruji z bezpečné vzdálenosti nebo z okna. Lidi se mnou začali trénovat i různé triky a to mě moc baví. Jsem sice malá, ale statečná – ani psi si na mě nedovolí.`,
   },
 ];
 
